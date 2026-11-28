@@ -96,15 +96,22 @@
     const formStatus = document.querySelector("[data-form-status]");
     if (!contactForm || !formStatus) return;
 
-    const messages = document.documentElement.lang.startsWith("sv")
-        ? {
+    const messagesByLanguage = {
+        sv: {
             sending: "Skickar meddelandet…",
             error: "Meddelandet kunde inte skickas. Försök igen senare."
-        }
-        : {
+        },
+        en: {
+            sending: "Sending your message…",
+            error: "Your message could not be sent. Please try again later."
+        },
+        nb: {
             sending: "Sender meldingen…",
             error: "Meldingen kunne ikke sendes. Prøv igjen senere."
-        };
+        }
+    };
+    const language = document.documentElement.lang.toLowerCase().split("-")[0];
+    const messages = messagesByLanguage[language] ?? messagesByLanguage.nb;
 
     contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();

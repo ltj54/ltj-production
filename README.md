@@ -1,43 +1,49 @@
 # ltj-production
 
-Statisk nettside med norsk og svensk innhold. Ingen byggetrinn er nødvendig.
+Statisk nettside med norsk, engelsk og svensk innhold. Ingen byggetrinn er nødvendig.
 
 ## Lokal visning
 
 Kjør `start-local-server.ps1` og åpne adressen som oppgis i terminalen.
-Legg til `/sv/` i adressen for å se den svenske forsiden.
+Legg til `/en/` eller `/sv/` i adressen for å se engelsk eller svensk forside.
 
 ## Språkversjoner
 
-| Norsk | Svensk |
-| --- | --- |
-| `/` | `/sv/` |
-| `/nettsider.html` | `/sv/webbplatser.html` |
-| `/nettsidesjekk.html` | `/sv/webbplatskontroll.html` |
-| `/synlighet.html` | `/sv/synlighet.html` |
-| `/personvern.html` | `/sv/integritet.html` |
+| Norsk | Engelsk | Svensk |
+| --- | --- | --- |
+| `/` | `/en/` | `/sv/` |
+| `/nettsider.html` | `/en/websites.html` | `/sv/webbplatser.html` |
+| `/nettsidesjekk.html` | `/en/website-review.html` | `/sv/webbplatskontroll.html` |
+| `/synlighet.html` | `/en/search-visibility.html` | `/sv/synlighet.html` |
+| `/personvern.html` | `/en/privacy.html` | `/sv/integritet.html` |
 
-Det er bevisst ingen språkvelger eller automatisk språkviderekobling.
+Norske og engelske sider har en Norsk / English-velger til tilsvarende side.
+En understreking animeres ved hover og tastaturfokus, men ikke ved redusert
+bevegelse. Bakgrunnsmarkeringen viser alltid gjeldende språk.
+Velgeren fungerer uten JavaScript. Det er ingen automatisk språkviderekobling.
+Den svenske delen har fortsatt ingen språkvelger.
 De svenske sidene kan deles med direkte lenke og er oppført i sitemap.xml.
 Hvert språk har egen canonical-adresse og gjensidige hreflang-lenker.
 
-`style.css`, `site.js`, font og prosjektbilder er felles for begge språk.
+`style.css`, `site.js`, font og prosjektbilder er felles for alle språk.
 Synlige tekster, metadata og skjemaetiketter ligger i HTML-filene.
 Meldinger for innsending av skjema oversettes i `site.js` ut fra HTML-språket.
-Begge språk bruker samme Formspree-mottaker. Svenske skjemaer har svensk
-emne og et skjult `language=sv`-felt.
+Alle språk bruker samme Formspree-mottaker. Engelske og svenske skjemaer
+har oversatt emne og et skjult `language=en`- eller `language=sv`-felt.
+Engelske priser er norske priser merket NOK, ikke valutakonverterte beløp.
 
 En avtalt grunnløsning har fastpris 1 990 svenske kroner på den svenske
 siden. Webbplatskontroll har fortsatt fra-pris 1 990 svenske kroner.
 Eksempelrapporten er på norsk og er merket som det på den svenske siden.
 Prosjektnavn beholdes på originalspråket.
 
-`og-image.svg` og `og-image-sv.svg` er kildene til delingsbildene på norsk
-og svensk. De bruker samme tekstuttrykk og fjellsymbol som nettstedet.
+`og-image.svg`, `og-image-en.svg` og `og-image-sv.svg` er kildene til
+delingsbildene. De bruker samme tekstuttrykk og fjellsymbol som nettstedet.
 JPG-filene kan gjenskapes med ImageMagick:
 
 ```powershell
 magick -background '#fbf7f4' og-image.svg -quality 90 og-image.jpg
+magick -background '#fbf7f4' og-image-en.svg -quality 90 og-image-en.jpg
 magick -background '#fbf7f4' og-image-sv.svg -quality 90 og-image-sv.jpg
 ```
 
