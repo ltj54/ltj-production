@@ -902,8 +902,7 @@ h3 {
 }
 
 .honeypot-field {
-    position: absolute;
-    left: -9999px;
+    display: none;
 }
 
 .contact-form label {
