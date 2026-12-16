@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264" role="img" aria-label="LTJ Production">
+  <rect width="264" height="264" rx="54" fill="#14191d"/>
+  <g transform="translate(-3 46)" fill="none" stroke="#eef2f5" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="7" d="M29 102 C45 91 64 76 77 55 C85 42 89 30 82 28 C74 24 63 38 56 57 C48 76 47 91 53 99 C59 107 71 103 85 91"/>
+ <path stroke-width="8" d="M85 91 C96 79 106 62 112 44 C108 57 99 76 95 89 C90 109 109 105 122 92 C128 86 132 80 137 74"/>
+ <path stroke-width="6" d="M87 64 C97 63 115 60 127 60"/>
+ <path stroke-width="8" d="M137 74 C128 94 123 117 110 132 C100 145 84 147 85 135 C87 122 109 110 136 106 C160 102 184 107 209 101 C224 98 234 93 242 87"/>
+ <path stroke-width="9" d="M145 58 l1 -1"/>
+ </g>
+</svg>

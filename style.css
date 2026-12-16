@@ -47,9 +47,6 @@ a {
 }
 
 header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
     background: var(--bg);
     border-bottom: 1px solid var(--line);
 }
@@ -134,6 +131,14 @@ header {
     display: flex;
     align-items: center;
     gap: 28px;
+}
+
+@media (701px <= width <= 800px) {
+    .navbar .nav-links {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
 }
 
 .nav-links {
@@ -253,7 +258,7 @@ header {
     transform: translateY(0);
 }
 
-/* Proposal introductions scroll normally; only the navigation sticks. */
+/* Proposal introductions scroll normally. */
 .home-page--proposal .home-hero {
     position: relative;
     top: auto;
@@ -410,16 +415,11 @@ header {
     text-align: center;
 }
 
-.minimal-mark {
-    width: 80px;
+.footer-logo {
+    display: block;
+    width: min(120px, 100%);
     height: auto;
-    margin-bottom: 12px;
-}
-
-.minimal-wordmark {
-    margin: 0 0 28px;
-    font-size: 24px;
-    font-weight: 700;
+    margin: 20px auto 0;
 }
 
 .minimal-intro h1 {
@@ -788,6 +788,12 @@ h2 {
     padding: 4px;
     object-fit: contain;
     background: #f7f6ef;
+}
+
+.case-media--jkk img {
+    padding: 4px;
+    object-fit: contain;
+    background: #ffffff;
 }
 
 .case-copy {

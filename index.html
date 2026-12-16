@@ -20,7 +20,7 @@
     <link rel="alternate" hreflang="en" href="https://www.ltj-production.no/en/">
     <link rel="alternate" hreflang="sv" href="https://www.ltj-production.no/sv/">
     <link rel="alternate" hreflang="x-default" href="https://www.ltj-production.no/">
-    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="ltj-forsterkermerke-icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script type="application/ld+json">
         {
@@ -50,8 +50,6 @@
 
     <main id="main-content" tabindex="-1">
         <section class="minimal-intro container" aria-labelledby="home-title">
-            <img class="minimal-mark" src="sju-fjell.svg" alt="" width="224" height="48" aria-hidden="true">
-            <p class="minimal-wordmark">ltj-production</p>
             <h1 id="home-title">Nettsider for virksomheter.</h1>
             <p class="minimal-description">Se et forslag før du bestemmer deg.</p>
             <button class="cta" type="button" data-open-contact-modal>Be om gratis skisse</button>
@@ -97,6 +95,17 @@
                         <p>Nettside med guidede turer, aktiviteter og overnatting på Senja.</p>
                     </div>
                 </div>
+
+                <div class="case-feature">
+                    <div class="case-media case-media--jkk">
+                        <img src="jkk-foodin-case.webp" alt="" width="160" height="119" loading="lazy">
+                    </div>
+                    <div class="case-copy">
+                        <span class="branch-kicker">Publisert prosjekt</span>
+                        <h3>JKK FoodIn</h3>
+                        <p>Nettside for en norsk leverandør av hele kaffebønner fra det polske brenneriet Momentum Coffee.</p>
+                    </div>
+                </div>
             </div>
         </details>
     </main>
@@ -109,6 +118,7 @@
             <button class="text-button" type="button" data-open-contact-modal>Kontaktskjema</button>
         </p>
         <p class="minimal-legal">&copy; <span id="current-year"></span> LTJ Production Johannessen · Org.nr. 838 632 122 · <a href="personvern.html">Personvern</a></p>
+        <img class="footer-logo" src="ltj-forsterkermerke.svg" alt="LTJ Production" width="520" height="170">
     </footer>
 
     <dialog class="modal-overlay" id="contact-modal" aria-labelledby="contact-modal-title">
@@ -117,22 +127,22 @@
             <h2 id="contact-modal-title">Kontakt</h2>
             <form class="contact-form" data-contact-form action="https://formspree.io/f/mrejyzgd" method="POST">
                 <input type="hidden" name="_subject" value="Ny henvendelse" aria-label="Emne">
-                <label class="honeypot-field" for="contact-gotcha">
-                    Ikke fyll ut dette feltet
+                <div class="honeypot-field" hidden>
+                    <label for="contact-gotcha">Spamfilter</label>
                     <input id="contact-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-                </label>
+                </div>
 
                 <div class="form-grid">
                     <label for="contact-name">
                         Navn
-                        <input id="contact-name" type="text" name="name" autocomplete="name" required>
+                        <input id="contact-name" type="text" name="name" autocomplete="name">
                     </label>
                     <label for="contact-company">
                         Virksomhet
                         <input id="contact-company" type="text" name="company" autocomplete="organization">
                     </label>
                     <label for="contact-email">
-                        E-post
+                        E-post *
                         <input id="contact-email" type="email" name="email" autocomplete="email" required>
                     </label>
                     <label for="contact-phone">
@@ -143,11 +153,11 @@
 
                 <label for="contact-message">
                     Melding
-                    <textarea id="contact-message" name="message" rows="6" required placeholder="Beskriv hva du trenger hjelp med. Legg gjerne ved en lenke til nettsiden din."></textarea>
+                    <textarea id="contact-message" name="message" rows="6" placeholder="Beskriv hva du trenger hjelp med. Legg gjerne ved en lenke til nettsiden din."></textarea>
                 </label>
 
                 <div class="form-actions">
-                    <button class="cta" type="submit">Send melding</button>
+                    <button class="cta" type="submit" disabled>Send melding</button>
                 </div>
                 <p class="form-privacy">
                     Når du sender skjemaet, bruker jeg opplysningene til å svare deg. Les mer i

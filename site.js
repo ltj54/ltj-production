@@ -94,7 +94,21 @@
 
     const contactForm = document.querySelector("[data-contact-form]");
     const formStatus = document.querySelector("[data-form-status]");
-    if (!contactForm || !formStatus) return;
+    const emailField = contactForm?.querySelector('input[type="email"]');
+    const submitButton = contactForm?.querySelector('button[type="submit"]');
+    if (!contactForm || !formStatus || !emailField || !submitButton) return;
+
+    let submitting = false;
+
+    function updateSubmitState() {
+        submitButton.disabled = submitting || !emailField.validity.valid;
+    }
+
+    emailField.addEventListener("input", updateSubmitState);
+    emailField.addEventListener("change", updateSubmitState);
+    modal.addEventListener("toggle", updateSubmitState);
+    globalThis.addEventListener("pageshow", updateSubmitState);
+    updateSubmitState();
 
     const messagesByLanguage = {
         sv: {
@@ -115,11 +129,11 @@
 
     contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-        const submitButton = contactForm.querySelector("button[type='submit']");
-        if (submitButton?.disabled) return;
+        if (submitting || !emailField.validity.valid) return;
 
+        submitting = true;
+        updateSubmitState();
         formStatus.textContent = messages.sending;
-        if (submitButton) submitButton.disabled = true;
 
         try {
             const response = await fetch(contactForm.action, {
@@ -139,7 +153,8 @@
         } catch {
             formStatus.textContent = messages.error;
         } finally {
-            if (submitButton) submitButton.disabled = false;
+            submitting = false;
+            updateSubmitState();
         }
     });
 })();

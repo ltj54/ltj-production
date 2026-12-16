@@ -19,7 +19,7 @@
     <link rel="alternate" hreflang="nb" href="https://www.ltj-production.no/nettsidesjekk.html">
     <link rel="alternate" hreflang="en" href="https://www.ltj-production.no/en/website-review.html">
     <link rel="alternate" hreflang="x-default" href="https://www.ltj-production.no/nettsidesjekk.html">
-    <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="../ltj-forsterkermerke-icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../style.css">
     <script type="application/ld+json">
         {
@@ -147,6 +147,7 @@
 
     <footer class="footer">
         &copy; <span id="current-year"></span> LTJ Production Johannessen · Norwegian org. no. 838 632 122 · <a href="#contact-section">Contact</a> · <a href="privacy.html">Privacy</a>
+        <img class="footer-logo" src="../ltj-forsterkermerke.svg" alt="LTJ Production" width="520" height="170">
     </footer>
 
     <dialog class="modal-overlay" id="contact-modal" aria-labelledby="contact-modal-title">
@@ -156,22 +157,22 @@
             <form class="contact-form" data-contact-form action="https://formspree.io/f/mrejyzgd" method="POST">
                 <input type="hidden" name="_subject" value="New website review enquiry (English)" aria-label="Subject">
                 <input type="hidden" name="language" value="en">
-                <label class="honeypot-field" for="contact-gotcha">
-                    Leave this field blank
+                <div class="honeypot-field" hidden>
+                    <label for="contact-gotcha">Spam filter</label>
                     <input id="contact-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-                </label>
+                </div>
 
                 <div class="form-grid">
                     <label for="contact-name">
                         Name
-                        <input id="contact-name" type="text" name="name" autocomplete="name" required>
+                        <input id="contact-name" type="text" name="name" autocomplete="name">
                     </label>
                     <label for="contact-company">
                         Business
                         <input id="contact-company" type="text" name="company" autocomplete="organization">
                     </label>
                     <label for="contact-email">
-                        Email
+                        Email *
                         <input id="contact-email" type="email" name="email" autocomplete="email" required>
                     </label>
                     <label for="contact-phone">
@@ -182,11 +183,11 @@
 
                 <label for="contact-message">
                     Message
-                    <textarea id="contact-message" name="message" rows="6" required placeholder="Your website URL and what you would like reviewed."></textarea>
+                    <textarea id="contact-message" name="message" rows="6" placeholder="Your website URL and what you would like reviewed."></textarea>
                 </label>
 
                 <div class="form-actions">
-                    <button class="cta" type="submit">Send message</button>
+                    <button class="cta" type="submit" disabled>Send message</button>
                 </div>
                 <p class="form-privacy">
                     I use the information you submit to respond to your enquiry. Read the
